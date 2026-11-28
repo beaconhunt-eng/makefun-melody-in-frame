@@ -1,45 +1,53 @@
-// Melody in Frame entry: the picture is the entry.png rendered from
-// design.html at build time (a code-drawn "Your Melody" card: the opening
-// eight notes of Ode to Joy on a treble staff, with their note names and
-// Melody No. 042). This program only places that exact file at the
-// grader's output path, with no network and no other input, so every run
-// writes identical bytes.
+// Melody in Frame (v2): ship the pre-rendered picture.
 //
-// Run it outside the grader's container with:
+// The artwork itself is design.html — a hand-built "Your Melody" card
+// (the opening eight notes of Ode to Joy on a treble staff, plus the
+// Melody No. field) drawn in HTML/CSS with inline SVG, system fonts only,
+// no network, no AI image generation. It was rendered once, in this build
+// session, to entry.png with headless Chromium (see render-final.mjs).
+//
+// This entrypoint does no rendering and no fetching: it only copies that
+// exact PNG to the grader's output directory, after checking it is really
+// the 1024x1024 PNG the gate expects. Copying a fixed file means every
+// run writes identical bytes.
+//
+// Run it outside the grader with:
 //   mkdir -p out && MAKEFUN_OUTPUT_DIR=out node main.ts
 import { chmodSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
-const PNG_MAGIC = Buffer.from([0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a]);
-const MAX_BYTES = 1048576;
+const PNG_SIGNATURE = Buffer.from([0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a]);
+const ONE_MIB = 1024 * 1024;
+const SIDE = 1024;
 
-const here = dirname(fileURLToPath(import.meta.url));
-const bytes = readFileSync(join(here, 'entry.png'));
-
-// Refuse to ship anything that is not the PNG the gate expects.
-if (bytes.length < PNG_MAGIC.length || !bytes.subarray(0, 8).equals(PNG_MAGIC)) {
-  throw new Error('entry.png is not a PNG file');
-}
-const width = bytes.readUInt32BE(16);
-const height = bytes.readUInt32BE(20);
-if (width !== 1024 || height !== 1024) {
-  throw new Error(`entry.png is ${width}x${height}, expected 1024x1024`);
-}
-if (bytes.length > MAX_BYTES) {
-  throw new Error(`entry.png is ${bytes.length} bytes, over the 1 MiB cap`);
+function fail(message) {
+  throw new Error(`entry.png rejected: ${message}`);
 }
 
-const outputDir = process.env.MAKEFUN_OUTPUT_DIR ?? '/output';
-mkdirSync(outputDir, { recursive: true });
-const target = join(outputDir, 'entry.png');
-writeFileSync(target, bytes);
-// Verify the write round-tripped exactly: read the file back and compare
-// byte for byte against what was written, so a truncated or corrupted
-// output fails loudly here instead of reaching the grader.
-const written = readFileSync(target);
-if (!written.equals(bytes)) {
-  throw new Error('output verification failed: entry.png on disk differs from the bytes written');
+const folder = dirname(fileURLToPath(import.meta.url));
+const png = readFileSync(join(folder, 'entry.png'));
+
+if (png.length < PNG_SIGNATURE.length || !png.subarray(0, PNG_SIGNATURE.length).equals(PNG_SIGNATURE)) {
+  fail('missing PNG signature');
 }
-// The grader collects the output as another user: leave it world-readable.
-chmodSync(target, 0o644);
+if (png.readUInt32BE(16) !== SIDE || png.readUInt32BE(20) !== SIDE) {
+  fail(`expected ${SIDE}x${SIDE}, got ${png.readUInt32BE(16)}x${png.readUInt32BE(20)}`);
+}
+if (png.length > ONE_MIB) {
+  fail(`${png.length} bytes exceeds the 1 MiB gate cap`);
+}
+
+const outDir = process.env.MAKEFUN_OUTPUT_DIR ?? '/output';
+mkdirSync(outDir, { recursive: true });
+const destination = join(outDir, 'entry.png');
+writeFileSync(destination, png);
+
+// Read it back: a short or corrupted write must fail here, loudly,
+// instead of handing the grader a bad file.
+if (!readFileSync(destination).equals(png)) {
+  fail('written file differs from entry.png');
+}
+// The grader collects the output as a different user.
+chmodSync(destination, 0o644);
+console.log(`wrote ${destination} (${png.length} bytes, ${SIDE}x${SIDE})`);
