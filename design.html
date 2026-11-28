@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Your Melody — Symphony Prelude</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html, body { width: 1024px; height: 1024px; }
+  body {
+    background: #f8f5ee;
+    color: #191923;
+    font-family: "Liberation Sans", "DejaVu Sans", Arial, sans-serif;
+    overflow: hidden;
+  }
+  .stage { position: relative; width: 1024px; height: 1024px; background: #f8f5ee; }
+  .frame-outer {
+    position: absolute; left: 26px; top: 26px; right: 26px; bottom: 26px;
+    border: 3px solid #191923;
+  }
+  .frame-inner {
+    position: absolute; left: 38px; top: 38px; right: 38px; bottom: 38px;
+    border: 1px solid rgba(25, 25, 35, 0.35);
+  }
+  .content {
+    position: relative; height: 1024px;
+    padding: 62px 64px 0 64px;
+    text-align: center;
+  }
+  .eyebrow {
+    font-size: 25px; font-weight: 700; letter-spacing: 9px;
+    color: #3542c0; text-transform: uppercase;
+  }
+  h1 {
+    font-family: Georgia, "Liberation Serif", "DejaVu Serif", serif;
+    font-size: 98px; font-weight: 700; letter-spacing: 3px;
+    line-height: 1.05; margin-top: 10px; color: #191923;
+  }
+  .rule {
+    display: flex; align-items: center; justify-content: center;
+    gap: 14px; margin: 20px auto 4px auto; width: 560px;
+  }
+  .rule .line { flex: 1; height: 2px; background: #191923; }
+  .rule .diamond {
+    width: 13px; height: 13px; background: #3542c0;
+    transform: rotate(45deg);
+  }
+  .staff-wrap { margin-top: 14px; }
+  .caption {
+    margin-top: 10px; font-size: 26px; color: #5d5d6b;
+    font-style: italic;
+    font-family: Georgia, "Liberation Serif", "DejaVu Serif", serif;
+  }
+  .divider {
+    display: flex; align-items: center; justify-content: center;
+    gap: 16px; margin: 30px auto 0 auto; width: 640px;
+  }
+  .divider .line { flex: 1; height: 1px; background: rgba(25, 25, 35, 0.45); }
+  .divider .mark { font-size: 30px; color: #3542c0; line-height: 1; }
+  .pass-label {
+    margin-top: 28px; font-size: 29px; font-weight: 700;
+    letter-spacing: 10px; color: #5d5d6b; text-transform: uppercase;
+  }
+  .pass-number {
+    font-family: Georgia, "Liberation Serif", "DejaVu Serif", serif;
+    font-size: 176px; font-weight: 700; line-height: 1.02;
+    color: #3542c0; letter-spacing: 6px; margin-top: 2px;
+  }
+  .pass-sub {
+    margin-top: 6px; font-size: 23px; font-weight: 700;
+    letter-spacing: 7px; color: #5d5d6b; text-transform: uppercase;
+  }
+</style>
+</head>
+<body>
+<div class="stage">
+  <div class="frame-outer"></div>
+  <div class="frame-inner"></div>
+  <div class="content">
+    <div class="eyebrow">Symphony &middot; Prelude</div>
+    <h1>YOUR MELODY</h1>
+    <div class="rule"><span class="line"></span><span class="diamond"></span><span class="line"></span></div>
+
+    <div class="staff-wrap">
+      <svg width="896" height="330" viewBox="0 0 896 330" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Eight notes of Ode to Joy on a treble staff">
+        <!-- staff lines -->
+        <g stroke="#2a2a35" stroke-width="2.5">
+          <line x1="16" y1="62" x2="880" y2="62"/>
+          <line x1="16" y1="90" x2="880" y2="90"/>
+          <line x1="16" y1="118" x2="880" y2="118"/>
+          <line x1="16" y1="146" x2="880" y2="146"/>
+          <line x1="16" y1="174" x2="880" y2="174"/>
+        </g>
+        <!-- treble clef -->
+        <text x="22" y="196" font-family="Noto Music, serif" font-size="196" fill="#191923">&#119070;</text>
+        <!-- notes: E E F G G F E D (Ode to Joy opening) -->
+        <g fill="#191923">
+          <!-- E4, x=170, y=174 -->
+          <ellipse cx="170" cy="174" rx="16" ry="11.5" transform="rotate(-16 170 174)"/>
+          <rect x="182" y="90" width="4.5" height="86"/>
+          <!-- E4, x=262, y=174 -->
+          <ellipse cx="262" cy="174" rx="16" ry="11.5" transform="rotate(-16 262 174)"/>
+          <rect x="274" y="90" width="4.5" height="86"/>
+          <!-- F4, x=354, y=160 -->
+          <ellipse cx="354" cy="160" rx="16" ry="11.5" transform="rotate(-16 354 160)"/>
+          <rect x="366" y="76" width="4.5" height="86"/>
+          <!-- G4, x=446, y=146 -->
+          <ellipse cx="446" cy="146" rx="16" ry="11.5" transform="rotate(-16 446 146)"/>
+          <rect x="458" y="62" width="4.5" height="86"/>
+          <!-- G4, x=538, y=146 -->
+          <ellipse cx="538" cy="146" rx="16" ry="11.5" transform="rotate(-16 538 146)"/>
+          <rect x="550" y="62" width="4.5" height="86"/>
+          <!-- F4, x=630, y=160 -->
+          <ellipse cx="630" cy="160" rx="16" ry="11.5" transform="rotate(-16 630 160)"/>
+          <rect x="642" y="76" width="4.5" height="86"/>
+          <!-- E4, x=722, y=174 -->
+          <ellipse cx="722" cy="174" rx="16" ry="11.5" transform="rotate(-16 722 174)"/>
+          <rect x="734" y="90" width="4.5" height="86"/>
+          <!-- D4, x=814, y=188 -->
+          <ellipse cx="814" cy="188" rx="16" ry="11.5" transform="rotate(-16 814 188)"/>
+          <rect x="826" y="104" width="4.5" height="86"/>
+        </g>
+        <!-- final barline -->
+        <line x1="862" y1="62" x2="862" y2="174" stroke="#2a2a35" stroke-width="2.5"/>
+        <line x1="872" y1="62" x2="872" y2="174" stroke="#2a2a35" stroke-width="7"/>
+        <!-- note names under the staff -->
+        <g font-family="Liberation Sans, DejaVu Sans, Arial, sans-serif" font-size="37" font-weight="700" fill="#191923" text-anchor="middle">
+          <text x="170" y="252">E</text>
+          <text x="262" y="252">E</text>
+          <text x="354" y="252">F</text>
+          <text x="446" y="252">G</text>
+          <text x="538" y="252">G</text>
+          <text x="630" y="252">F</text>
+          <text x="722" y="252">E</text>
+          <text x="814" y="252">D</text>
+        </g>
+        <!-- beat numbers above the staff -->
+        <g font-family="Liberation Sans, DejaVu Sans, Arial, sans-serif" font-size="21" font-weight="700" fill="#3542c0" text-anchor="middle">
+          <text x="170" y="52">1</text>
+          <text x="262" y="52">2</text>
+          <text x="354" y="52">3</text>
+          <text x="446" y="52">4</text>
+          <text x="538" y="52">5</text>
+          <text x="630" y="52">6</text>
+          <text x="722" y="52">7</text>
+          <text x="814" y="52">8</text>
+        </g>
+      </svg>
+    </div>
+    <div class="caption">Ode to Joy &middot; Ludwig van Beethoven &mdash; the opening eight notes</div>
+
+    <div class="divider"><span class="line"></span><span class="mark">&#9834;</span><span class="line"></span></div>
+
+    <div class="pass-label">Melody No.</div>
+    <div class="pass-number">042</div>
+    <div class="pass-sub">Prelude Pass</div>
+  </div>
+</div>
+</body>
+</html>
